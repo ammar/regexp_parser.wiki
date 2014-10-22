@@ -68,6 +68,3 @@ expressions library (Onigmo). They are not supported by the scanner.
 
 
 See something else missing? Please submit an [issue](https://github.com/ammar/regexp_parser/issues)
-
-_**Note**: Attempting to process expressions with syntax features not supported
-by the scanner will raise an error._
