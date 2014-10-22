@@ -36,7 +36,7 @@ Every Expression object also has the following methods:
 
   * **greedy?**: returns true if the expression's quantifier is greedy.
 
-  * **reluctant?**: returns true if the expression's quantifier is reluctant. _(aliases as lazy?)_
+  * **reluctant?**: returns true if the expression's quantifier is reluctant. _(aliased as lazy?)_
 
   * **terminal?**: returns false if the expression has subexpressions (i.e. is a Subexpression)
 
