@@ -1,4 +1,4 @@
-The following syntax features are recognized by the scanner:
+The following syntax features are recognized by the scanner, lexer, and parser. Note however that not all of these are available in all versions of Ruby.
 
 
 | Syntax Feature                        | Examples                                                | &#x22ef; |
