@@ -25,7 +25,7 @@ Token objects are Struct objects, with a few helper methods.
 
  * **next**: return the next token in the list, or nil if it's the last one.
 
- * **previous**: returns the previous token in the list, or nil if it's the last one.
+ * **previous**: returns the previous token in the list, or nil if it's the first one.
 
  * **offset**: returns an array with the start and end offsets of the token within the root expression.
 
