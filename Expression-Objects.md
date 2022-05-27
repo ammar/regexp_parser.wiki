@@ -1,4 +1,4 @@
-# Expression
+# Expression::Base
 
 The base class of all the objects in the tree returned by the parser. It implements the methods that are common to all expressions.
 
@@ -24,15 +24,26 @@ Each Expression object has the following attributes:
     this also includes the :d, :a, and :u keys.
 
 
+### Class methods
+
+Every Expression subclass has the following methods:
+
+  * **construct**: a convenience method to init an Expression without a Regexp::Token, for testing or rewriting
+
+
 ### Methods
 
 Every Expression object also has the following methods:
 
   * **to_s**: returns the string representation of the expression.
 
+  * **parts**: returns an all elements of the expression as a sexp-like Array of Strings and child expressions
+
   * **quantified?**: return true if the expression was followed by a quantifier.
 
   * **quantity**: returns an array of the expression's min and max repetitions.
+
+  * **repetitions**: returns quantity more uniformly, as a Range (`1..1` if there is no quantifier)
 
   * **greedy?**: returns true if the expression's quantifier is greedy.
 
@@ -46,6 +57,12 @@ Every Expression object also has the following methods:
 
   * **case_insensitive?**: returns true if the expression has the `i` option _(aliased as ignore_case? and i?)_
 
+  * **default_classes?**: returns true if the expression has the `d` option _(aliased as d?)_
+
+  * **ascii_classes?**: returns true if the expression has the `a` option _(aliased as a?)_
+
+  * **unicode_classes?**: returns true if the expression has the `u` option _(aliased as u?)_
+
   * **free_spacing?**: returns true if the expression has the `x` option _(aliased as extended? and x?)_
 
   * **type?**: tests if the expression is of the given type. Accepts a symbol or an array.
@@ -56,14 +73,9 @@ Every Expression object also has the following methods:
 
   * **strfregexp**: like strftime, but for regexp. _(aliased as strfre)_
 
+  * **match_length**: allows to inspect and iterate over String lengths matched by the Expression
 
-On Ruby 2.0 and later:
-
-  * **default_classes?**: returns true if the expression has the `d` option _(aliased as d?)_
-
-  * **ascii_classes?**: returns true if the expression has the `a` option _(aliased as a?)_
-
-  * **unicode_classes?**: returns true if the expression has the `u` option _(aliased as u?)_
+  * **==**: for (deep) comparison between expressions
 
 
 ## Subexpression
@@ -73,7 +85,7 @@ one or more expressions, like groups.
 
 
 ### Attributes
-In addition to the attributes defined in Expression, Subexpression
+In addition to the attributes defined in Expression::Base, Subexpression
 objects also have the following:
 
   * **expressions**: an array, holds the sub-expressions for the expression if it
@@ -81,11 +93,14 @@ objects also have the following:
     sub-expressions.
 
 ### Methods
-And they have have the following extra methods:
 
-  * **<<**: adds sub-expresions to the expression.
+And they have have the following extra methods (among other `Enumerable` methods):
+
+  * **<<**: adds sub-expressions to the expression.
 
   * **[]**: access sub-expressions by index.
+
+  * **dig**: access deep sub-expressions.
 
   * **each**: iterates over the sub-expressions, if any.
 
@@ -106,13 +121,18 @@ And they have have the following extra methods:
 ## Root Expression
 The root expression is the special object returned by the parser. It represents the tree of the whole expression.
 
-Root is a subclass of Subexpression and has all of its attributes and methods. The only exception being that root expressions have a `nil` value for their level.
+Root is a subclass of Subexpression and has all of its attributes and methods.
 
 
 ## Sequence Expressions
 A special subclass of Subexpression is the Expression::Sequence. It is used to hold the expressions of a branch within an Expression::Alternation expression. For example, the expression 'b[ai]t|h[ai]t|p[ai]t' would result in an Alternation object with 3 sequences, one for each possible alternative, each of which contains 3 expression objects.
 
-The Sequence object is also used to hold the branches of conditional expressions in Ruby 2.0 and later.
+The Sequence object is also used to hold the branches of conditional expressions and character set intersections.
+
+
+## Expressions referencing other expressions
+
+Backreferences, Subexpression calls, Conditionals and Conditions have a **referenced_expression** method that returns the `Group` expression that is being referenced via name or number.
 
 
 ***
