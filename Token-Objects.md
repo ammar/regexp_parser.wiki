@@ -10,9 +10,9 @@ Token objects are Struct objects, with a few helper methods.
 
  * **text**: a string, the text of token, such as '$', 'a-z', '|'.
 
- * **ts**: an integer, the start offset within the entire expression.
+ * **ts**: an integer, the start offset within the entire expression (measured in chars/graphemes).
 
- * **te**: an integer, the end offset within the entire expression.
+ * **te**: an integer, the end offset within the entire expression (measured in chars/graphemes).
 
  * **level**: an integer, the group nesting level at which the token appears.
 
