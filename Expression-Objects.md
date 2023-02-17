@@ -112,9 +112,9 @@ And they have have the following extra methods (among other `Enumerable` methods
 
   * **each_expression**: iterates the expression tree as an array.
 
-  * **map**: based on each_expression, returns an array with the results of calling the given block on each expression.
+  * **flat_map**: based on each_expression, returns an array with the results of calling the given block on each expression.
 
-  * **traverse**: traverses the expression tree, depth first.
+  * **traverse**: traverses the expression tree, depth first, with 1-2 calls per child and :enter/:exit/:visit event tokens.
     _(aliased as walk)_
 
 
