@@ -102,7 +102,7 @@ And they have have the following extra methods (among other `Enumerable` methods
 
   * **dig**: access deep sub-expressions.
 
-  * **each**: iterates over the sub-expressions, if any.
+  * **each**: iterates over the direct sub-expressions, if any.
 
   * **first**, **last**: return the first/last expressions of the subexpression.
 
@@ -110,12 +110,11 @@ And they have have the following extra methods (among other `Enumerable` methods
 
   * **empty?**: return true if the subexpression does not have any subexpressions.
 
-  * **each_expression**: iterates the expression tree as an array.
+  * **each_expression**: traverses the expression tree, depth first, as an array.
 
   * **flat_map**: based on each_expression, returns an array with the results of calling the given block on each expression.
 
   * **traverse**: traverses the expression tree, depth first, with 1-2 calls per child and :enter/:exit/:visit event tokens.
-    _(aliased as walk)_
 
 
 ## Root Expression
