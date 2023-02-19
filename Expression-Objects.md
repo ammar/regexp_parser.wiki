@@ -132,14 +132,3 @@ The Sequence object is also used to hold the branches of conditional expressions
 ## Expressions referencing other expressions
 
 Backreferences, Subexpression calls, Conditionals and Conditions have a **referenced_expression** method that returns the `Group` expression that is being referenced via name or number.
-
-
-***
-
-
-#### Notes
-
-  * Free spacing expressions that place whitespace or comments between quantifiers
-    and their targets return equivalent source from #to_s, as apposed to identical
-    source. Equivalent here means that the two sources will match the same text, but
-    will not return true if compared as Regexp objects or as strings.
