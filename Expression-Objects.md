@@ -65,6 +65,8 @@ Every Expression object also has the following methods:
 
   * **free_spacing?**: returns true if the expression has the `x` option _(aliased as extended? and x?)_
 
+  * **negative?**: returns true for negative sets (e.g. `[^a]`), char types, assertions, properties _(aliased as negated?)_
+
   * **type?**: tests if the expression is of the given type. Accepts a symbol or an array.
 
   * **is?**: tests if the expression is of a given token, and optionally, a type.
